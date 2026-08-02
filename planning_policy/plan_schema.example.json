@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "tasks": {
+    "BananaInBowlTask": {
+      "category": "PnP",
+      "attempts": [
+        {
+          "metadata": {
+            "note": "Example only: replace poses with scene-specific GraspGenX output"
+          },
+          "waypoints": [
+            {"phase": "pregrasp", "position": [0.5, 0.0, 0.4], "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0], "gripper": "open", "steps": 40},
+            {"phase": "grasp", "position": [0.5, 0.0, 0.3], "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0], "gripper": "open", "steps": 40},
+            {"phase": "close", "position": [0.5, 0.0, 0.3], "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0], "gripper": "closed", "steps": 20},
+            {"phase": "transfer", "position": [0.6, 0.1, 0.45], "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0], "gripper": "closed", "steps": 50},
+            {"phase": "release", "position": [0.6, 0.1, 0.45], "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0], "gripper": "open", "steps": 20}
+          ]
+        }
+      ]
+    },
+    "BananaThenRubiksCubeTask": {
+      "category": "PnP_long_terms",
+      "attempts": [
+        {
+          "primitives": [
+            {
+              "name": "banana_to_bowl",
+              "waypoints": [
+                {"phase": "banana_pregrasp", "position": [0.5, 0.0, 0.4], "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0], "gripper": "open", "steps": 40},
+                {"phase": "banana_release", "position": [0.6, 0.1, 0.45], "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0], "gripper": "open", "steps": 40}
+              ]
+            },
+            {
+              "name": "cube_to_bowl",
+              "waypoints": [
+                {"phase": "cube_pregrasp", "position": [0.45, -0.1, 0.4], "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0], "gripper": "open", "steps": 40},
+                {"phase": "cube_release", "position": [0.6, 0.1, 0.45], "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0], "gripper": "open", "steps": 40}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ReorientJugTask": {
+      "category": "human_skill",
+      "attempts": [
+        {
+          "action_frame": "base_link",
+          "actions_file": "retargeted/reorient_jug_attempt_00.npy",
+          "phase_labels": []
+        }
+      ]
+    }
+  }
+}

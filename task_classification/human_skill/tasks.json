@@ -1,0 +1,54 @@
+[
+  {
+    "task_name": "ReorientAllMugsTask",
+    "category": "human_skill",
+    "instruction": "Reorient all the mugs upright so that the opening is facing upwards.",
+    "scene": "mugs4_measuringcup_drill_bowl.usda",
+    "source_file": "benchmark/reorient_all_mugs_task.py",
+    "attributes": "reorientation",
+    "metadata_num_subtasks": 3,
+    "metadata_num_sequential_stages": 1,
+    "subtasks": "reorient_mugs(groups=['reorienting_red_mug', 'reorienting_ceramic_mug', 'reorienting_sideways_white_mug'], logical=all) score=1.0",
+    "classification_reason": "Success calls object_upright(logical='all') for all mugs; three initially non-upright mugs must be reoriented and stably released.",
+    "review_note": ""
+  },
+  {
+    "task_name": "ReorientJugTask",
+    "category": "human_skill",
+    "instruction": "Stand the jug upright",
+    "scene": "shelf_with_cleaning_products.usda",
+    "source_file": "benchmark/reorient_jug.py",
+    "attributes": "semantics, reorientation, affordance",
+    "metadata_num_subtasks": 1,
+    "metadata_num_sequential_stages": 1,
+    "subtasks": "reorient_jug(groups=['reorienting_jug'], logical=all) score=1.0",
+    "classification_reason": "Success calls object_upright for the tipped utility jug; the goal is an orientation change rather than a source-to-target translation.",
+    "review_note": ""
+  },
+  {
+    "task_name": "ReorientRedMugTask",
+    "category": "human_skill",
+    "instruction": "Put the red mug upright so that the opening is facing upwards.",
+    "scene": "mugs4_measuringcup_drill_bowl.usda",
+    "source_file": "benchmark/reorient_red_mugs_task.py",
+    "attributes": "reorientation, color",
+    "metadata_num_subtasks": 1,
+    "metadata_num_sequential_stages": 1,
+    "subtasks": "reorient_red_mug(groups=['reorienting_red_mug'], logical=all) score=1.0",
+    "classification_reason": "Success calls object_upright for the red mug, with the opening facing up.",
+    "review_note": ""
+  },
+  {
+    "task_name": "ReorientWhiteMugsTask",
+    "category": "human_skill",
+    "instruction": "Make sure all the white mugs are upright so that the opening is facing upwards.",
+    "scene": "mugs4_measuringcup_drill_bowl_v2.usda",
+    "source_file": "benchmark/reorient_white_mugs.py",
+    "attributes": "reorientation, color",
+    "metadata_num_subtasks": 1,
+    "metadata_num_sequential_stages": 1,
+    "subtasks": "reorient_white_mugs(groups=['reorienting_sideways_white_mug'], logical=all) score=1.0",
+    "classification_reason": "Success calls object_upright for both white mugs; the sideways mug must be turned upright.",
+    "review_note": ""
+  }
+]

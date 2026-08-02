@@ -1,0 +1,4 @@
+ReorientAllMugsTask
+ReorientJugTask
+ReorientRedMugTask
+ReorientWhiteMugsTask

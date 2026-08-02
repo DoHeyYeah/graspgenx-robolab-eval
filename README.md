@@ -48,3 +48,9 @@ RoboLab's absolute-IK action interface, and writes YAML and MP4 results under
 This repository contains evaluation code only. RoboLab, IsaacSim, GraspGenX model
 weights, datasets, ROS bags, and generated videos are intentionally excluded.
 Results depend on the installed versions and the local simulation assets.
+
+
+## 人类的动作到机器人的动作，从而完成任务：
+
+
+/share/maochuan/code/graspgenx-robolab-eval/planning_policy

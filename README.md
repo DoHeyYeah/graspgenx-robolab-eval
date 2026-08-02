@@ -50,6 +50,17 @@ weights, datasets, ROS bags, and generated videos are intentionally excluded.
 Results depend on the installed versions and the local simulation assets.
 
 
+## HumanSyn: calibrated human-video MANO actions
+
+[`humansyn`](humansyn/README.md) provides calibrated MANO anchoring, Wan2.2 video generation, VDA metric calibration, improved HaWoR, and depth-based MANO lift from RGB-D, camera calibration, table height, and a 3-D light position.
+
+```bash
+python3 -m humansyn.setup_checkpoints
+/share/maochuan/conda_envs/robocasa/bin/python -m pytest humansyn/tests -q
+```
+
+See [`humansyn/README.md`](humansyn/README.md) for the full CLI, coordinates, outputs, environments, staged resume controls, and verification details.
+
 ## 人类的动作到机器人的动作，从而完成任务：
 
 

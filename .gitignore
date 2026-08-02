@@ -1,7 +1,13 @@
 /output/
 /GraspGenX/
-/scripts/__pycache__/
+**/__pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
 *.log
+/thirdpairty/checkpoints/
+/humansyn/output/
+/humansyn/hawor_backend/weights
+/humansyn/hawor_backend/_DATA/data/mano/MANO_RIGHT.pkl
+/humansyn/hawor_backend/_DATA/data/mano_mean_params.npz
+/humansyn/hawor_backend/_DATA/data_left/mano_left/MANO_LEFT.pkl

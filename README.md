@@ -1,41 +1,45 @@
 # GraspGenX RoboLab Evaluation
 
-Rule-based evaluation of GraspGenX grasp generation in RoboLab simulation benchmarks.
-The project focuses on a transparent, video-optional evaluation pipeline rather than
-policy training.
+Rule-based GraspGenX pick-and-place evaluation in RoboLab simulation benchmarks.
 
 ## Scope
 
 - Mesh-based grasp generation with GraspGenX
 - USD object mesh extraction from IsaacSim/RoboLab scenes
 - Local-object to world-frame grasp transformation
-- Differential IK execution with pre-grasp, grasp, and lift phases
-- RoboLab task success evaluation and per-grasp YAML reports
+- RoboLab absolute-IK execution with GraspGenX-to-DROID frame conversion
+- Scene-aware grasp filtering and dynamic bowl-center placement correction
+- Native RoboLab task-success evaluation, YAML phase traces, and MP4 recording
 
-The initial target is `BananaInBowlTask`. cuRobo is intentionally not required in
-the baseline so that grasp quality, frame conventions, and execution failures can
-be inspected independently.
+The validated target is `BananaInBowlTask`. cuRobo is not required.
 
 ## Main script
 
-On a RoboLab environment with GraspGenX available:
+With RoboLab at `/share/maochuan/code/RoboLab`, GraspGenX cloned into this
+repository as `GraspGenX/`, and its environment at
+`/share/maochuan/conda_envs/graspgenx`:
 
 ```bash
-cd ~/RoboLab
-source .venv/bin/activate
-PYOPENGL_PLATFORM=egl python scripts/evaluate_single_task.py \
+source /share/maochuan/use_my_conda.sh
+export PYTHONPATH=/share/maochuan/code/RoboLab:/share/maochuan/code/RoboLab/.venv/lib/python3.11/site-packages
+export OMNI_KIT_ACCEPT_EULA=Y
+/share/maochuan/conda_envs/robocasa/bin/python scripts/evaluate_single_task.py \
   --task BananaInBowlTask \
-  --top-k 5 \
-  --save-video
+  --top-k 1 \
+  --steps-per-phase 60 \
+  --output-dir output/banana_pick_place \
+  --device cuda:0 \
+  --headless
 ```
 
-The script exports the selected object's mesh, calls GraspGenX through
-`uv run --no-sync`, executes the top-ranked grasps with IsaacLab's
-`DifferentialIKController`, and writes a YAML summary under `output/`.
+The script exports the target mesh, runs local GraspGenX with the Robotiq 2F-85
+descriptor, filters scene-feasible grasps, executes pick-and-place through
+RoboLab's absolute-IK action interface, and writes YAML and MP4 results under
+`output/`.
 
 ## Included scripts
 
-- `scripts/evaluate_single_task.py`: first video-first single-task evaluator.
+- `scripts/evaluate_single_task.py`: validated end-to-end pick-and-place evaluator.
 - `scripts/graspgenx_robolab_grasp_ik.py`: reference Differential IK grasp runner.
 - `scripts/graspgenx_robolab_grasp.py`: earlier RoboLab grasp execution prototype.
 
